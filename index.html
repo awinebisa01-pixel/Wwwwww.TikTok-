@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Garcia Coins | Official Top-Up</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body { background-color: #000; color: white; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+        .coin-btn { transition: all 0.2s; border: 1px solid #333; }
+        .coin-btn.active { border-color: #face15; background: #1a1a1a; }
+        .gold-btn { background: linear-gradient(90deg, #fedc1c 0%, #f7b500 100%); color: black; font-weight: 800; }
+        .loader { border: 3px solid #00000033; border-top: 3px solid #000; border-radius: 50%; width: 20px; height: 20px; animation: spin 0.8s linear infinite; display: none; }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+    </style>
+</head>
+<body class="flex justify-center min-h-screen">
+
+    <div class="w-full max-w-md bg-[#121212] flex flex-col min-h-screen">
+        
+        <div class="p-5 flex items-center justify-between border-b border-[#222]">
+            <div class="flex items-center gap-2">
+                <svg width="24" height="24" viewBox="0 0 448 512" fill="white"><path d="M448 209.91a210.06 210.06 0 0 1-122.77-39.25V349.38A162.55 162.55 0 1 1 185 188.31V278.2a74.62 74.62 0 1 0 52.23 71.18V0l88 0a121.18 121.18 0 0 0 1.86 22.17h0A122.18 122.18 0 0 0 381 102.39a121.43 121.43 0 0 0 67 20.14Z"/></svg>
+                <span class="font-bold text-lg">Garcia Coins</span>
+                <span class="bg-green-500/20 text-green-500 text-[10px] px-1.5 py-0.5 rounded border border-green-500/30 font-bold">SSL</span>
+            </div>
+            <span class="text-gray-500 text-sm">Welcome back, <b id="header-user" class="text-white">Garcia14401</b></span>
+        </div>
+
+        <div class="px-6 py-4 flex justify-end items-center gap-2">
+            <span class="text-gray-400 text-xs">Current Balance:</span>
+            <div class="flex items-center gap-1">
+                <div class="w-3.5 h-3.5 bg-[#fedc1c] border border-[#b8860b] rounded-full"></div>
+                <span class="text-[#fedc1c] font-bold text-sm">999,999 GC</span>
+            </div>
+        </div>
+
+        <div class="px-6 mt-2">
+            <h2 class="text-xl font-bold mb-4">Secure Garcia Coins (GC) Top-Up</h2>
+            <div class="bg-red-500/10 border border-red-500/20 p-3 rounded mb-6">
+                <p class="text-red-500 text-xs font-medium text-center italic">Save up to 31% compared to in-app purchase</p>
+            </div>
+            <input type="text" id="username-in" oninput="linkAccount()" placeholder="Enter Recipient Username" 
+                   class="w-full bg-[#2a2a2a] border-none rounded p-4 text-white outline-none placeholder:text-gray-500">
+        </div>
+
+        <div class="px-6 mt-8">
+            <p class="text-sm font-bold mb-4">Select top-up package:</p>
+            <div class="grid grid-cols-2 gap-3">
+                <button class="coin-btn p-5 rounded-lg text-center" onclick="setPkg(this, 70, '$0.74')">
+                    <span class="block text-xl font-bold">70 GC</span>
+                    <span class="text-xs text-gray-400">$0.74 USD</span>
+                </button>
+                <button class="coin-btn p-5 rounded-lg text-center active" onclick="setPkg(this, 700, '$7.40')">
+                    <span class="block text-xl font-bold">700 GC</span>
+                    <span class="text-xs text-gray-400">$7.40 USD</span>
+                </button>
+                <button class="coin-btn p-5 rounded-lg text-center" onclick="setPkg(this, 1400, '$14.80')">
+                    <span class="block text-xl font-bold">1,400 GC</span>
+                    <span class="text-xs text-gray-400">$14.80 USD</span>
+                </button>
+                <button class="coin-btn p-5 rounded-lg text-center">
+                    <span class="block text-lg font-bold">Custom</span>
+                    <span class="text-[10px] text-gray-400">Large Amount</span>
+                </button>
+            </div>
+        </div>
+
+        <div class="px-6 mt-10">
+            <button id="buy-btn" onclick="startPurchase()" class="gold-btn w-full py-4 rounded flex items-center justify-center gap-3">
+                <span id="btn-text">COMPLETE SECURE PURCHASE</span>
+                <div class="loader" id="loader"></div>
+            </button>
+            <div class="mt-4 flex justify-center gap-4 opacity-40 grayscale">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/5/5e/Visa_Inc._logo.svg" width="40">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/2/2a/Mastercard-logo.svg" width="30">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/b/b5/PayPal.svg" width="60">
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        function linkAccount() {
+            const val = document.getElementById('username-in').value;
+            document.getElementById('header-user').innerText = val.length > 0 ? val : "Garcia14401";
+        }
+
+        function setPkg(el) {
+            document.querySelectorAll('.coin-btn').forEach(b => b.classList.remove('active'));
+            el.classList.add('active');
+        }
+
+        function startPurchase() {
+            const btn = document.getElementById('buy-btn');
+            const text = document.getElementById('btn-text');
+            const loader = document.getElementById('loader');
+
+            text.innerText = "PROCESSING...";
+            loader.style.display = "block";
+            btn.disabled = true;
+
+            setTimeout(() => {
+                alert("Order Successful! Coins are being dispatched.");
+                location.reload();
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
